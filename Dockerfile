@@ -41,7 +41,7 @@ ENV NEO4J_dbms_security_allow_csv_import_from_file_urls=true
 RUN apt-get -qq update || apt-get -qq update && \
 apt-get -qq -y install tar gzip curl wget zip unzip
 
-COPY loadKB.sh /opt/VFB/
+COPY loadKB.sh /opt/OBASK/
 #COPY /backup /backup/
 
 ##### NEO4J TO OWL TOOLS #####
@@ -61,6 +61,6 @@ ARG GDS_JAR=https://graphdatascience.ninja/neo4j-graph-data-science-$GDS_VERSION
 ENV GDS_JAR ${GDS_JAR}
 RUN wget $GDS_JAR -O /var/lib/neo4j/plugins/gds.zip && cd /var/lib/neo4j/plugins/ && unzip gds.zip && rm gds.zip
 
-RUN chmod +x /opt/VFB/loadKB.sh
+RUN chmod +x /opt/OBASK/loadKB.sh
 
-ENTRYPOINT ["/opt/VFB/loadKB.sh"]
+ENTRYPOINT ["/opt/OBASK/loadKB.sh"]
